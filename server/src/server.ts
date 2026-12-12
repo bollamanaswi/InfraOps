@@ -28,10 +28,6 @@ app.use((req, res, next) => {
   console.log(`IP: ${ip}`);
   console.log(`User-Agent: ${userAgent}`);
   
-  if (req.body && Object.keys(req.body).length > 0) {
-    console.log('Request Body:', JSON.stringify(req.body, null, 2));
-  }
-  
   if (req.query && Object.keys(req.query).length > 0) {
     console.log('Query Params:', req.query);
   }
@@ -44,11 +40,6 @@ app.use((req, res, next) => {
   const originalSend = res.send;
   res.send = function(data) {
     console.log(`Response Status: ${res.statusCode}`);
-    if (data && typeof data === 'string' && data.length < 1000) {
-      console.log('Response Data:', data);
-    } else if (data) {
-      console.log('Response Data: [Large response body]');
-    }
     console.log(`=== REQUEST END [${new Date().toISOString()}] ===\n`);
     return originalSend.call(this, data);
   };
