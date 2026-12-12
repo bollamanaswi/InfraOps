@@ -8,9 +8,5 @@ const authRoute: Router = express.Router();
 
 authRoute.post("/register", expressAsyncHandler(onBoarding));
 authRoute.post("/verify-otp", expressAsyncHandler(verifyOTP));
-authRoute.post("/login", (req, res, next) => {
-  console.log("Login route hit!");
-  console.log("Request body:", req.body);
-  next();
-}, expressAsyncHandler(login));
+authRoute.post("/login", expressAsyncHandler(login));
 export default authRoute;
