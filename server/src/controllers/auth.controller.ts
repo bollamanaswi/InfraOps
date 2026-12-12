@@ -7,6 +7,7 @@ import { db } from "../config/db.config.js";
 import { User, UserRole, OTP } from "../utils/types.js";
 import { FieldValue } from "firebase-admin/firestore";
 import { generateOTP, sendOTPEmail } from "../utils/email.util.js";
+import bcrypt from "bcryptjs";
 
 const onBoarding = async (req: Request, res: Response): Promise<any> => {
     try {
@@ -19,7 +20,6 @@ const onBoarding = async (req: Request, res: Response): Promise<any> => {
             expertise,
             communityId,
         } = req.body;
-        console.log(name, email, password, phone, role, expertise, communityId);
         // Validate required fields
         if (!name || !email || !password || !role) {
             return res.status(400).json({
@@ -59,7 +59,7 @@ const onBoarding = async (req: Request, res: Response): Promise<any> => {
         const userData: any = {
             name,
             email,
-            password: password, // Store plain text password
+            password: await bcrypt.hash(password, 12),
             role,
         };
 
@@ -107,7 +107,6 @@ const login = async (req: Request, res: Response): Promise<any> => {
                 error: "Missing required fields: email, password"
             });
         }
-        console.log(email,password)
         console.log("Database instance:", db ? "Connected" : "Not connected");
         
         // Find user by email
@@ -123,9 +122,8 @@ const login = async (req: Request, res: Response): Promise<any> => {
         // Get the first (and should be only) user document
         const userDoc = userQuery.docs[0];
         const userData = userDoc.data() as User;
-        console.log(userData)
-        // Verify password using plain text comparison
-        if (userData.password !== password) {
+        // New accounts store only a password hash.
+        if (!(await bcrypt.compare(password, userData.password))) {
             return res.status(401).json({
                 error: "Invalid email or password"
             });
