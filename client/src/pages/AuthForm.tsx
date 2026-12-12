@@ -144,9 +144,7 @@ export function AuthForm() {
     setIsLoading(true)
 
     try {
-      console.log(loginData)
       const response = await api.post('/auth/login', loginData)
-      console.log(response.data)
       if (response.data.success) {
         localStorage.setItem(TOKEN_STORE, response.data.token)
         showNotification('success', 'Login successful! Welcome back.')
@@ -158,7 +156,6 @@ export function AuthForm() {
         }, 1500)
       }
     } catch (error: any) {
-      console.error('Login error:', error)
       const errorMessage = error.response?.data?.error || 'Login failed. Please try again.'
       showNotification('error', errorMessage)
     } finally {
@@ -280,7 +277,6 @@ export function AuthForm() {
         showNotification('success', `OTP sent successfully to ${formData.email}. Please check your email.`)
       }
     } catch (error: any) {
-      console.error('Registration error:', error)
       const errorMessage = error.response?.data?.error || 'Registration failed. Please try again.'
       showNotification('error', errorMessage)
     } finally {
@@ -335,7 +331,6 @@ export function AuthForm() {
         }
       }
     } catch (error: any) {
-      console.error('OTP verification error:', error)
       const errorMessage = error.response?.data?.error || 'Invalid OTP. Please try again.'
       showNotification('error', errorMessage)
       setOtp(["", "", "", "", "", ""])
