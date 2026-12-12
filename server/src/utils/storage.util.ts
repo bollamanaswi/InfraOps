@@ -10,7 +10,9 @@ export interface UploadResult {
 }
 
 export class StorageUtil {
-  private static bucket = storage.bucket();
+  private static get bucket() {
+    return storage.bucket();
+  }
 
   /**
    * Upload a single file to Firebase Storage
